@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSS Position Demo</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        height: 2000px; /* عشان نشوف الـ fixed و sticky */
+      }
+
+      /* Section Style */
+      section {
+        padding: 60px;
+        margin: 40px;
+        border-radius: 15px;
+        background: #f2f2f2;
+        /* position: relative; */
+      }
+
+      /* Box Base Style */
+      .box {
+        width: 150px;
+        height: 150px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        border-radius: 12px;
+      }
+
+      /* STATIC */
+      .static {
+        background: #3498db;
+        position: static;
+      }
+
+      /* RELATIVE */
+      .relative {
+        background: #2ecc71;
+        position: relative;
+        top: 20px;
+        left: 40px;
+      }
+
+      /* ABSOLUTE */
+      .absolute-container {
+        height: 300px;
+        background: #cb6a6a;
+        /* position: relative; */
+      }
+
+      .absolute {
+        background: #e74c3c;
+        position: absolute;
+        top: 30px;
+        right: 30px;
+      }
+
+      /* FIXED */
+      .fixed {
+        background: #9b59b6;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+      }
+
+      /* STICKY */
+      .sticky {
+        background: #f39c12;
+        position: sticky;
+        top: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 style="text-align: center">CSS Position Demo</h1>
+
+    <!-- STATIC -->
+    <section>
+      <h2>1️⃣ Static (Default)</h2>
+      <div class="box static">Static</div>
+      <p>ده الوضع الطبيعي.. مفيش تحكم في top ولا left.</p>
+    </section>
+
+    <!-- RELATIVE -->
+    <section>
+      <h2>2️⃣ Relative</h2>
+      <div class="box relative">Relative</div>
+      <p>اتحرك من مكانه الأصلي لكنه لسه واخد مساحته.</p>
+    </section>
+
+    <!-- ABSOLUTE -->
+    <section class="absolute-container">
+      <h2>3️⃣ Absolute</h2>
+      <div class="box absolute">Absolute</div>
+      <p>بيتحرك بالنسبة لأول parent فيه position.</p>
+    </section>
+
+    <!-- STICKY -->
+    <section>
+      <h2>4️⃣ Sticky</h2>
+      <div class="box sticky">Sticky</div>
+      <p>جربي تعملي Scroll 👀</p>
+    </section>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, unde
+      a voluptatem debitis maxime repudiandae? Recusandae veniam ut error, eaque
+      explicabo delectus impedit sunt optio, aperiam ad ipsum, modi
+      perferendis?Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+      Aspernatur illo, aliquam similique unde velit commodi impedit et error
+      quos aut eum minima soluta! Dicta sed deserunt hic provident! Quasi,
+      consequatur!l
+    </p>
+    <!-- FIXED -->
+    <div class="box fixed">Fixed</div>
+  </body>
+</html>

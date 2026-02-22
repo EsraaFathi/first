@@ -1,0 +1,217 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      .container {
+        display: grid;
+        /* grid-template-columns: 200px 200px 200px; */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+        gap: 20px;
+        padding: 40px;
+      }
+
+      .box {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 40px;
+        font-size: 20px;
+        text-align: center;
+        border-radius: 15px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+          "header header"
+          "sidebar main"
+          "footer footer";
+        height: 100vh;
+      }
+      header {
+        grid-area: header;
+        background: #222;
+        color: white;
+        padding: 20px;
+      }
+      aside {
+        grid-area: sidebar;
+        background: #444;
+        color: white;
+        padding: 20px;
+      }
+      main {
+        grid-area: main;
+        background: #f4f4f4;
+        padding: 40px;
+      }
+      footer {
+        grid-area: footer;
+        background: #222;
+        color: white;
+        padding: 20px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 250px 1fr; /* عمودين */
+        grid-template-rows: auto 1fr auto; /* 3 صفوف */
+        height: 100vh;
+      }
+
+      /* Header */
+      header {
+        grid-column: 1 / span 2; /* من العمود 1 للعمود 3 (يعني ياخد الاتنين) */
+        /* grid-row: 1; */
+        background: #222;
+        color: white;
+        padding: 20px;
+      }
+
+      /* Sidebar */
+      aside {
+        /* grid-column: 1; العمود الأول */
+        /* grid-row: 2; الصف التاني */
+        background: #444;
+        color: white;
+        padding: 20px;
+      }
+
+      /* Main */
+      main {
+        /* grid-column: 2; العمود التاني */
+        /* grid-row: 2; نفس الصف بتاع sidebar */
+        background: #f4f4f4;
+        padding: 40px;
+      }
+
+      /* Footer */
+      footer {
+        grid-column: 1 / span 2; /* ياخد العمودين */
+        /* grid-row: 3; */
+        background: #222;
+        color: white;
+        padding: 20px;
+      }
+
+      /* زرار المينيو */
+      .menu-btn {
+        display: none;
+        font-size: 22px;
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+      }
+
+      /* موبايل */
+      @media (max-width: 768px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        header,
+        footer {
+          grid-column: 1;
+        }
+
+        /* نظهر زرار المينيو */
+        .menu-btn {
+          display: inline-block;
+        }
+
+        /* نحول السايدبار لـ overlay */
+        aside {
+          position: fixed;
+          top: 0;
+          left: -250px; /* برا الشاشة */
+          width: 250px;
+          height: 100%;
+          transition: 0.3s ease;
+          z-index: 1000;
+        }
+
+        aside.active {
+          left: 0;
+        }
+
+        main {
+          grid-column: 1;
+        }
+      }
+      /* dashboard */
+      .dashboard {
+        display: grid;
+        /* grid-template-columns: repeat(4, 1fr); */
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-template-rows: repeat(2, 100px);
+        gap: 20px;
+        padding: 40px;
+      }
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      .big {
+        grid-column: 1 / span 2;
+        grid-row: 1 / span 2;
+        background: linear-gradient(135deg, #ff9966, #ff5e62);
+        color: white;
+      }
+      @media (max-width: 768px) {
+        .big {
+          grid-column: auto;
+          grid-row: auto;
+        }
+        /* .dashboard {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+        } */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <div class="container">
+      <div class="box">1</div>
+      <div class="box">2</div>
+      <div class="box">3</div>
+      <div class="box">4</div>
+      <div class="box">5</div>
+      <div class="box">6</div>
+    </div> -->
+    <img
+      width="200"
+      height="200"
+      src="https://play-lh.googleusercontent.com/83cLjfL8X4xQ0IayJwRtMn2C5ryxhBJGrgoV5Xsm8WNX36ZGxfgZkAj6vTPTVRatumdV=s256-rw"
+    />
+    <div class="layout">
+      <header>
+        Header
+        <button class="menu-btn">☰</button>
+      </header>
+      <aside>Sidebar</aside>
+      <main>Main Content</main>
+      <footer>Footer</footer>
+    </div>
+
+    <div class="dashboard">
+      <div class="card big">Main Analytics</div>
+      <div class="card">Users</div>
+      <div class="card">Sales</div>
+      <div class="card">Revenue</div>
+      <div class="card">Reports</div>
+    </div>
+    <script>
+      const menuBtn = document.querySelector(".menu-btn");
+      const sidebar = document.querySelector("aside");
+
+      menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
